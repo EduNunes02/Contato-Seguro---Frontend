@@ -24,11 +24,25 @@ async function call(route: Route, method: Method, data: unknown) {
     try {
         const response = await fetch(input, init);
 
-        const data = await response.json();
+        const responseText = await response.text();
 
-        return data;
+        if (!responseText) {
+            return {statusCode: response.status, data: null};
+        }
+
+        let responseData;
+
+        try {
+            responseData = JSON.parse(responseText);
+        } catch {
+            return new Error(`Resposta inválida do servidor (HTTP ${response.status}).`,);
+        }
+
+        return responseData;
     } catch (error) {
-        return error;
+        return error instanceof Error
+            ? error
+            : new Error('Falha na comunicação com o servidor.');
     }
 }
 
