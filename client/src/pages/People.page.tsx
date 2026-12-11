@@ -8,8 +8,8 @@ import { Table } from '@domain/@shared/Table';
 import { CreatePersonModal } from '@domain/people/components/CreatePersonModal'; 
 import { EditPersonModal } from '@domain/people/components/EditPersonModal'; 
 import { PeopleActionsCell } from '@domain/people/components/PeopleActionsCell'; 
-import { ViewPersonModal } from '@domain/people/components/ViewPersonModal';
 import { PeopleContextProvider } from '@domain/people/People.context'; 
+import { ViewPersonModal } from '@domain/people/components/ViewPersonModal';
 import type { People } from '@domain/people/people.type';
 
 export function PeoplePage() {
@@ -78,8 +78,7 @@ function PeopleContent({ people, isLoading, isCreateModalVisible, isEditModalVis
         },
         {
             title: 'E-mail',
-            dataIndex: 'email',
-            render: () => <Tag color="default">Protegido</Tag>,
+            dataIndex: 'email'
         },
         {
             title: 'Data de nascimento',

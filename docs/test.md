@@ -72,3 +72,60 @@ Arquivo que específica o passo a passo dos testes, resultados esperados e resul
     **Qual era o resultado esperado:** Exibição de remoção bem sucedida.
     **Qual foi o resultado obtido:** Mensagem de remoção concluída e atualização da tela com os usuários restantes.
     **Evidência:** /evidences/delete-person.pdf
+
+## CT-009 - Visualizar envolvidos.
+    **O que foi testado:** Visualização dos envolvidos no relato.
+    **Como foi testado:** Acessando a rota /records, clico no botão de visualização (olho) e verifico a seção de envolvidos.
+    **Qual era o resultado esperado:** Exibição dos usuários envolvidos.
+    **Qual foi o resultado obtido:** Modal exibiu os usuários com seus dados na seção de envolvidos.
+    **Evidência:** /evidences/involvement-people.pdf
+
+
+## CT-010 - Visualizar relatante anônimo.
+    **O que foi testado:** Exibição de indicador de relatante anônimo no relato.
+    **Como foi testado:** Acessando a rota /records, clico no botão de visualização (olho) e verifico a seção de envolvidos há o indicador de relatante anônimo.
+    **Qual era o resultado esperado:** Exibição do indicativo de relatante anônima.
+    **Qual foi o resultado obtido:** Modal exibiu card relatando que o relatante é anônimo no relato.
+    **Evidência:** /evidences/anonymous-person.png
+
+## CT-011 - Cadastrar pessoa no envolvimento.
+    **O que foi testado:** Adição de uma pessoa do sistema no envolvimento de um caso.
+    **Como foi testado:** Acessando a rota /records, clico no botão de visualização (olho) e verifico a seção de envolvidos. Clico sobre o botão de adicionar e preencho a pessoa Ana Silva no tipo Testemunha.
+    **Qual era o resultado esperado:** Pessoa vinculada corretamente no envolvimento.
+    **Qual foi o resultado obtido:** Modal exibiu a pessoa recém vinculada na listagem de envolvidos.
+    **Evidência:** /evidences/attach-person-record.pdf
+
+## CT-012 - Cadastrar pessoa duplicada no envolvimento.
+    **O que foi testado:** Adição de uma pessoa que já está no envolvimento.
+    **Como foi testado:** Acessando a rota /records, clico no botão de visualização (olho) e verifico a seção de envolvidos. Clico sobre o botão de adicionar e preencho os dados.
+    **Qual era o resultado esperado:** Pessoa não é vinculada no envolvimento novamente.
+    **Qual foi o resultado obtido:** Modal exibiu retorno da API relatando que o vínculo falhou, pois a pessoa já está no envolvimento.
+    **Evidência:** /evidences/duplicated-person-record.png
+
+## CT-013 - Remover pessoa do envolvimento.
+    **O que foi testado:** Remoção de uma pessoa que já estava no envolvimento.
+    **Como foi testado:** Acessando a rota /records, clico no botão de visualização (olho) e verifico a seção de envolvidos. Clico sobre o botão de remoção (lixeira).
+    **Qual era o resultado esperado:** Pessoa é removida do envolvimento.
+    **Qual foi o resultado obtido:** Modal exibiu seção atualizada com o usuário removido e uma mensagem de sucesso.
+    **Evidência:** /evidences/remove-person-record.png
+
+## CT-014 - Alternância de indicativo de anonimato.
+    **O que foi testado:** Verificação da remoção do indicativo de anônimo ao adicionar um relatante.
+    **Como foi testado:** Acessando a rota /records, clico no botão de visualização (olho) e verifico a seção de envolvidos. Adiciono a pessoa Bruno Costa como Relatante.
+    **Qual era o resultado esperado:** O indicador se torna de relato identificado.
+    **Qual foi o resultado obtido:** Modal fez a troca de relato anônimo para relato identificado.
+    **Evidência:** /evidences/alter-anonymous-indicator.png
+
+## CT-015 - Vínculo da mesma pessoa em relatos diferentes
+    **O que foi testado:** Verificação de uma pessoa vinculada em diferentes relatos.
+    **Como foi testado:** Acessando a rota /records, clico no botão de visualização (olho) de dois relatos distintos e verifico a seção de envolvidos.
+    **Qual era o resultado esperado:** Ambos os relatos devem conter a mesma pessoa vinculada.
+    **Qual foi o resultado obtido:** Ambos os relatos exibiram a mesma pessoa na seção de envolvidos.
+    **Evidência:** /evidences/attach-person-diff-record.pdf
+
+## CT-016 - Tentantiva de vínculo de uma mesma pessoa no relato onde ela foi removida
+    **O que foi testado:** Verificação do novo vínculo de uma pessoa vinculada e removida em um relato.
+    **Como foi testado:** Acessando a rota /records, clico no botão de visualização (olho) de um relato e tento inserir a pessoa Bruno Costa novamente em um relato onde ele já esteve vinculado.
+    **Qual era o resultado esperado:** Operação não é concluída por conta do soft delete.
+    **Qual foi o resultado obtido:** Front exibe uma mensagem comunicando que não foi possível re-adicionar o envolvido.
+    **Evidência:** /evidences/reattach-person-record.png

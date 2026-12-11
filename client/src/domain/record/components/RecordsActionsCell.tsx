@@ -2,13 +2,14 @@ import { useState } from 'react';
 
 import { App, Button, Popconfirm, Space } from 'antd';
 
-import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { DeleteOutlined, EditOutlined, EyeOutlined } from '@ant-design/icons';
 import { handleServiceError, hasServiceError } from '@domain/@shared/service.helper';
 import { sleep } from '@domain/@shared/sleep';
 
 import { deleteRecord } from '../api/delete-record.service';
 import type { Record } from '../record.type';
 import { useRecordsContext } from '../Records.context';
+import { RecordDetailsModal } from './RecordDetailsModal';
 
 type Props = { record: Record.Model };
 
@@ -17,6 +18,7 @@ export function RecordsActionsCell({ record }: Props) {
     const [isSending, setIsSending] = useState(false);
 
     const { setRecordId, setIsEditModalVisible, fetchRecords } = useRecordsContext();
+    const [isDetailsVisible, setIsDetailsVisible] = useState(false);
 
     const app = App.useApp();
 
@@ -45,6 +47,13 @@ export function RecordsActionsCell({ record }: Props) {
         <Space size="middle">
             <Button
                 type="text"
+                icon={<EyeOutlined />}
+                title="Visualizar relato"
+                onClick={() => setIsDetailsVisible(true)}
+            />
+
+            <Button
+                type="text"
                 icon={<EditOutlined />}
                 title="Editar"
                 onClick={handleEdit}
@@ -69,6 +78,13 @@ export function RecordsActionsCell({ record }: Props) {
                     onClick={() => setIsPopconfirmVisible(true)}
                 />
             </Popconfirm>
+
+            {isDetailsVisible && (
+                <RecordDetailsModal
+                    record={record}
+                    onClose={() => setIsDetailsVisible(false)}
+                />
+            )}
         </Space>
     );
 }
