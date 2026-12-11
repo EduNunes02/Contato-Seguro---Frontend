@@ -73,8 +73,7 @@ function PeopleContent({ people, isLoading, isCreateModalVisible, isEditModalVis
         },
         {
             title: 'CPF',
-            dataIndex: 'cpf',
-            render: () => <Tag color="default">Protegido</Tag>,
+            dataIndex: 'cpf'
         },
         {
             title: 'E-mail',
