@@ -4,6 +4,22 @@ Implementar os épicos Pessoa e Envolvimento, permitindo que membros de comitê 
 
 Toda a implementação ocorre no diretório client/, mantendo o diretório server/ intacto.
 
+## Etapa inicial — Análise da arquitetura existente
+
+Antes de iniciar a implementação, analisar a estrutura do diretório client/.
+
+Identificar:
+- Organização de páginas e componentes.
+- Estratégia de roteamento.
+- Gerenciamento de estado.
+- Padrão de comunicação com a API.
+- Padrões de formulários e validação.
+- Componentes compartilhados.
+- Padrão visual utilizado pela aplicação.
+- Verificar se algum módulo necessita de alteração.
+
+OBS: Reutilizar os padrões e componentes existentes sempre que possível.
+
 ## Épico 1 — Pessoa
 
 Implementar o cadastro e gerenciamento de pessoas, permitindo que membros de comitê cadastrem, consultem, editem e excluam pessoas.
@@ -25,9 +41,6 @@ Validações:
     E-mail deve possuir formato válido.
     Data de nascimento deve ser válida.
     Tratar erros retornados pela API, especialmente HTTP 409 para CPF duplicado.
-
-Privacidade:
-    CPF e e-mail são considerados informações sensíveis e serão suprimidos.
 
 Esses dados deverão permanecer disponíveis nos formulários e nas operações que necessitem deles.
 
