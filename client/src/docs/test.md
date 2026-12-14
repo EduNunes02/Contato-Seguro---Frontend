@@ -1,6 +1,6 @@
 ## Documentação de testes
 
-Arquivo que específica o passo a passo dos testes, resultados esperados e resultados obtidos.
+Arquivo que especifica os cenários de teste, passo a passo, resultados esperados, resultados obtidos e aponta a respectiva evidência.
 
 ## Pessoas
 
@@ -29,7 +29,7 @@ Arquivo que específica o passo a passo dos testes, resultados esperados e resul
         CPF: 12345678901
         E-mail: maria.oliveira@email.com
         Data de nascimento: 15/05/1995
-    **Qual era o resultado esperado:** Mensagem de erro exibindo que houve um problema ao realizar o cadastro, pois o cpf já existe.
+    **Qual era o resultado esperado:** Mensagem de erro (HTTP 409) exibindo que houve um problema ao realizar o cadastro, pois o cpf já existe.
     **Qual foi o resultado obtido:** Mensagem de erro exibindo que o CPF já existe na base.
     **Evidência:** /evidences/duplicated-cpf.pdf
 
@@ -55,7 +55,7 @@ Arquivo que específica o passo a passo dos testes, resultados esperados e resul
 ## CT-006 - Consulta e edição de pessoas.
     **O que foi testado:** Funcionalidades de edição e visualização de dados.
     **Como foi testado:** Acessando a rota /people, clico sobre o botão de "olho" para visualizar os dados. Segundo passo, clico sobre o botão de "lápis" para editar os dados, altero nome: João Lucas e Data de Nascimento: 01/11/2001
-    **Qual era o resultado esperado:** Listagem os dados do cadastro e realiza a edição.
+    **Qual era o resultado esperado:** Listagem os dados deve permitir exibir os detalhes da pessoa (botão olho) e a edição permitir alterar os dados (botão lápis).
     **Qual foi o resultado obtido:** Exibição dos dados atualizados do usuário ao recarregar a listagem.
     **Evidência:** /evidences/read-update-person.pdf
 
@@ -77,7 +77,7 @@ Arquivo que específica o passo a passo dos testes, resultados esperados e resul
     **O que foi testado:** Visualização dos envolvidos no relato.
     **Como foi testado:** Acessando a rota /records, clico no botão de visualização (olho) e verifico a seção de envolvidos.
     **Qual era o resultado esperado:** Exibição dos usuários envolvidos.
-    **Qual foi o resultado obtido:** Modal exibiu os usuários com seus dados na seção de envolvidos.
+    **Qual foi o resultado obtido:** Modal exibiu as pessoas no relato na seção de envolvimento.
     **Evidência:** /evidences/involvement-people.pdf
 
 
@@ -106,14 +106,14 @@ Arquivo que específica o passo a passo dos testes, resultados esperados e resul
     **O que foi testado:** Remoção de uma pessoa que já estava no envolvimento.
     **Como foi testado:** Acessando a rota /records, clico no botão de visualização (olho) e verifico a seção de envolvidos. Clico sobre o botão de remoção (lixeira).
     **Qual era o resultado esperado:** Pessoa é removida do envolvimento.
-    **Qual foi o resultado obtido:** Modal exibiu seção atualizada com o usuário removido e uma mensagem de sucesso.
+    **Qual foi o resultado obtido:** Modal exibiu a seção atualizada, sem o pessoa removida, e uma mensagem de sucesso.
     **Evidência:** /evidences/remove-person-record.png
 
 ## CT-014 - Alternância de indicativo de anonimato.
     **O que foi testado:** Verificação da remoção do indicativo de anônimo ao adicionar um relatante.
     **Como foi testado:** Acessando a rota /records, clico no botão de visualização (olho) e verifico a seção de envolvidos. Adiciono a pessoa Bruno Costa como Relatante.
     **Qual era o resultado esperado:** O indicador se torna de relato identificado.
-    **Qual foi o resultado obtido:** Modal fez a troca de relato anônimo para relato identificado.
+    **Qual foi o resultado obtido:** Modal fez a troca de relato anônimo para relato identificado após vincular o relatante.
     **Evidência:** /evidences/alter-anonymous-indicator.png
 
 ## CT-015 - Vínculo da mesma pessoa em relatos diferentes
@@ -126,6 +126,6 @@ Arquivo que específica o passo a passo dos testes, resultados esperados e resul
 ## CT-016 - Tentantiva de vínculo de uma mesma pessoa no relato onde ela foi removida
     **O que foi testado:** Verificação do novo vínculo de uma pessoa vinculada e removida em um relato.
     **Como foi testado:** Acessando a rota /records, clico no botão de visualização (olho) de um relato e tento inserir a pessoa Bruno Costa novamente em um relato onde ele já esteve vinculado.
-    **Qual era o resultado esperado:** Operação não é concluída por conta do soft delete.
+    **Qual era o resultado esperado:** Operação não é concluída por conta do soft delete que mantém o registro no banco de dados e violaria a integridade do banco se inserisse.
     **Qual foi o resultado obtido:** Front exibe uma mensagem comunicando que não foi possível re-adicionar o envolvido.
     **Evidência:** /evidences/reattach-person-record.png
